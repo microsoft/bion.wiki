@@ -49,7 +49,7 @@ In the "struct-of-arrays" model, each data model class has a 'Table' class. The 
 
 ```
 
-Why would you do this? 
+### Why would you use Struct-of-Arrays? 
 
 First, in this model, unused fields use no memory. The column array for 'Guid' can be left null, taking up no space, and the empty column can return the default value when accessed. 
 
@@ -58,3 +58,8 @@ Second, the Result objects no longer need to be kept. The data is all on the Tab
 Third, storing values together by column can allow us to compress values. For example, when storing a set of strings together, we can convert them from .NET's UTF-16 representation to UTF-8 in a shared byte array, and then convert individual values back to strings when accessed. Strings become drastically smaller, as they can use just one byte per character instead of two, and 24 bytes of overhead and an 8 byte string pointer are eliminated for every string. For columns with few distinct values, we can even store each distinct value only once, and have each row identify which value it contains.
 
 Fourth, by storing the data by column, we have a fast option for serializing it. Rather than writing values individually, we can write out a whole column array in a single method call. The binary format 'BSOA' implemented by the library does just that, writing some metadata for Tables and Columns and then writing each column array as a block. BSOA is able to read and write at over 1 GB/s single-threaded as a result of this design.
+
+
+### BSOA Core Library
+
+Clearly, the struct-of-arrays design requires much more code. The BSOA library helps by providing column classes for base types (numbers, bool, string, DateTime, List, Dictionary), implementing binary serialization, and providing a generator to generate the object model for you. The generator takes a simple schema and configurable templates, allowing you to customize how the generated classes look. It's also straightforward to implement your own column types, if needed, and use them from the generated model. The generated classes are partial classes, which makes it easy to combine generated code with handwritten code for other operations on the classes. 
