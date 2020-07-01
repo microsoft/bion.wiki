@@ -1,7 +1,10 @@
 BSOA is a framework for creating object models which use the ["struct-of-arrays"](https://en.wikipedia.org/wiki/AoS_and_SoA) (SoA) design pattern. 
 
-BSOA object models take up much less memory than normal object models, require far fewer objects to be constructed and managed by the garbage collector, and support a binary serialization format with gigabyte-per-second read and write speeds.
+BSOA object models take up substantially less memory than normal object models and support binary serialization with gigabyte-per-second read and write speeds. 
 
+In our original use case, SARIF, the object model typically takes 75% less memory, the binary file is 33% smaller than unindented JSON, and logs in the binary format can be read and written 100x faster than the JSON form.
+
+### Normal vs. Struct-of-Array object models
 Object model classes normally store data directly in fields, and may store primitive values (numbers, strings, booleans), references to other classes, or collections of these things. Hierarchies of these classes can be easily constructed in code, and libraries like Newtonsoft.Json provide easy serialization of them to and from the JSON file format.
 
 ```csharp
