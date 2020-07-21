@@ -5,6 +5,7 @@ BSOA object models look very similar to normal object models, but behave differe
 - Fully initialize all properties before adding the object to a collection or setting a reference to it.
 - Convert DateTimes to UTC before setting.
 - Cache string values retrieved from the object model in local variables if they are used repeatedly.
+- Keep Dictionaries small and avoid accessing keys repeatedly.
 
 # Details
 ### Construction
@@ -20,6 +21,9 @@ All DateTimes in BSOA are stored as UTC. If you set a DateTime BSOA property and
 
 ### String Conversion
 Strings inside BSOA are stored as UTF-8 bytes, and must be converted to .NET strings when they are retrieved. Keep a copy of the string in a variable to avoid repeated string conversions when you're referencing the string multiple times.
+
+#### Dictionaries are slow
+The BSOA Dictionary implementation doesn't organize keys by hash code (yet), so it must walk each key/value pair to look up a key. Keep Dictionaries small and avoid accessing keys repeatedly on them.
 
 ### Object Lifetime
 All BSOA objects which are created will end up in the Table. If you create an object instance but never put it into a collection reachable from the root object, BSOA must garbage collect it. If you are creating many objects but will only keep some of them, it's best to create a "scratch" root object. When you add instances to collections in your "real" object, BSOA will copy the data to the tables to be output.
