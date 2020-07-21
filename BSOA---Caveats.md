@@ -1,7 +1,15 @@
-BSOA object models can be made to look very similar to normal object models, but there are important differences you need to keep in mind when using them.
+BSOA object models look very similar to normal object models, but behave differently in a few keys ways.
+
+# Dos
+- Use the constructors which take a root object.
+- Fully initialize all properties before adding the object to a collection or setting a reference to it.
+- Convert DateTimes to UTC before setting.
+- Cache string values retrieved from the object model in local variables if they are used repeatedly.
 
 ### Construction
-All BSOA objects must be tied to a Table which holds the data. A constructor is generated which takes the root object in your object model, ensuring the data ends up in the correct table. An empty constructor can be generated, which will put the object in the last created root for the current thread. When this is the wrong log, the object must be copied to the correct one.
+All BSOA objects must be tied to a Table which holds the data. Constructors which take the root object will create it in the correct table. Other constructors will guess, putting the object under the last created root for the current thread.
+
+When objects from one root are set on the object model of another, they are copied. This takes time, and means that changes to the object after it is set will not apply to both copies.
 
 ### Copy-on-Set
 BSOA object models copy values into internal data structures on set. This means that if you make changes to a value after setting it, the changes will not take effect on the copy in BSOA. For example, if you set a BSOA object property to a List<string> and then add more strings to it, the strings added after you set the list will not be on the BSOA copy.
