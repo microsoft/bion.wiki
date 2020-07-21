@@ -1,15 +1,18 @@
 BSOA object models can be made to look very similar to normal object models, but there are important differences you need to keep in mind when using them.
 
 ### Construction
-All BSOA objects must be tied to a Table which holds the data. A constructor is generated which takes the root object in your object model, ensuring the data ends up in the correct table. An empty constructor can be generated, but it must guess which Table instance to put the data into. If possible, only generate the constructor taking a root object, to ensure instances are placed correctly.
+All BSOA objects must be tied to a Table which holds the data. A constructor is generated which takes the root object in your object model, ensuring the data ends up in the correct table. An empty constructor can be generated, which will put the object in the last created root for the current thread. When this is the wrong log, the object must be copied to the correct one.
+
+### Copy-on-Set
+BSOA object models copy values into internal data structures on set. This means that if you make changes to a value after setting it, the changes will not take effect on the copy in BSOA. For example, if you set a BSOA object property to a List<string> and then add more strings to it, the strings added after you set the list will not be on the BSOA copy.
+
+### DateTimes are UTC
+All DateTimes in BSOA are stored as UTC. If you set a DateTime BSOA property and read it back, the value returned will have been converted to a Universal time.
+
+### String Conversion
+Strings inside BSOA are stored as UTF-8 bytes, and must be converted to .NET strings when they are retrieved. Keep a copy of the string in a variable to avoid repeated string conversions when you're referencing the string multiple times.
 
 ### Object Lifetime
 All BSOA objects which are created will end up in the Table. If you create an object instance but never put it into a collection reachable from the root object, BSOA must garbage collect it. If you are creating many objects but will only keep some of them, it's best to create a "scratch" root object. When you add instances to collections in your "real" object, BSOA will copy the data to the tables to be output.
 
 In addition, BSOA objects are not garbage collected normally during execution. Any instances kept in memory will hold the root object and all other objects created in the table. If you want to create objects as you go without keeping them all in memory, you need to avoid keeping instances. If you're serializing them periodically, you should call root.DB.Clear() after each serialization to get rid of previously added data.
-
-### No Null Lists
-In BSOA, lists are never null, only empty. Code that assumes that a non-null list will have at least one element will not work properly. Similarly, code that assumes that if there are no elements the list will be null won't work. Change code to check for null or empty on lists to ensure it works correctly.
-
-### Setter Behavior
-In BSOA, when you call a setter for a reference to another object model type or a List, the setter will make a copy of the data in the local table. If you change the object afterward, the new copy will not be changed. This means that you should either fully populate your object before adding it
