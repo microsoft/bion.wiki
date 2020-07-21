@@ -6,6 +6,7 @@ BSOA object models look very similar to normal object models, but behave differe
 - Convert DateTimes to UTC before setting.
 - Cache string values retrieved from the object model in local variables if they are used repeatedly.
 
+# Details
 ### Construction
 All BSOA objects must be tied to a Table which holds the data. Constructors which take the root object will create it in the correct table. Other constructors will guess, putting the object under the last created root for the current thread.
 
