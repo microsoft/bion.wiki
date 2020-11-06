@@ -1,4 +1,4 @@
-In BSOA, object model objects are all really just 'references' to rows within tables. The .NET Garbage Collector will clean up the objects, but BSOA itself must identify rows that are not reachable from the root object and no longer have object model references active and remove them. However, users may create objects which aren't reachable but are valuable, so BSOA also must keep this data somewhere else and keep those objects pointing to that data.
+In BSOA, object model objects are all really just 'references' to rows within tables. The .NET Garbage Collector will clean up the objects, but BSOA itself must identify rows that are not reachable from the root object and remove them. However, users may create objects which aren't reachable and hold onto them, so BSOA must keep this data somewhere else to keep those objects consistent.
 
 ### Goals
 * Logs must not write with unreachable rows in them
