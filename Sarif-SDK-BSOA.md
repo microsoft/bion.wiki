@@ -14,7 +14,7 @@ The BSOA object model is slower during use in many cases, particularly when work
 ## Recommended Scenarios
 The BSOA version of the SDK is excellent for read-only usage of logs (like querying them), simple changes (like Multitool rewrite), and working with large logs more quickly. The binary format is very useful for logs which need to be loaded multiple times (like for multiple Multitool steps in succession) or when your code will be the only reader and writer of a set of logs.
 
-Use **Sarif.Multitool rewrite YourLog.sarif -o YourLog.bsoa** to convert a SARIF log to BSOA (and vice-versa).
+Use `Sarif.Multitool rewrite YourLog.sarif -o YourLog.bsoa` to convert a SARIF log to BSOA (and vice-versa).
 
 ## Usage Caveats
 See [BSOA Caveats](https://github.com/microsoft/bion/wiki/BSOA-Caveats) for details.
